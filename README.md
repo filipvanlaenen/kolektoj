@@ -38,7 +38,7 @@ The following collection properties have been identified:
 
 ## Overview
 
-You can browse the most recent Javadoc documentation [here](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/index.html).
+You can browse the most recent Javadoc documentation [here](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/index.html).
 
 ![Overview](Overview.png)
 
@@ -46,18 +46,18 @@ The table below shows the various implementations of the interfaces using differ
 
 | Interface                                                                                                                                                      | Array                            | Hash                     | Linked List                           | Sorted Tree                       |
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|--------------------------|---------------------------------------|-----------------------------------|
-| [Collection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/Collection.html)                                   | ArrayCollection                  | HashCollection           | LinkedListCollection                  | —¹                                |
-| [ModifiableCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/ModifiableCollection.html)               | ModifiableArrayCollection        | ModifiableHashCollection | ModifiableLinkedListCollection        | —¹                                |
-| [OrderedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/OrderedCollection.html)                     | OrderedArrayCollection           | —²                       | OrderedLinkedListCollection           | —¹                                |
-| [ModifiableOrderedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/ModifiableOrderedCollection.html) | ModifiableOrderedArrayCollection | —²                       | ModifiableOrderedLinkedListCollection | —²                                |
-| [SortedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/SortedCollection.html)                       | SortedArrayCollection            | —²                       |                                       | SortedTreeCollection              |
-| [ModifiableSortedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/ModifiableSortedCollection.html)   | ModifiableSortedArrayCollection  | —²                       |                                       | ModifiableSortedTreeCollection    |
-| [Map](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/Map.html)                                                 |                                  | HashMap                  |                                       | —¹                                |
-| [UpdatableMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/UpdatableMap.html)                               |                                  | UpdatableHashMap         |                                       | —¹                                |
-| [ModifiableMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/ModifiableMap.html)                             |                                  | ModifiableHashMap        |                                       | —¹                                |
-| [SortedMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/SortedMap.html)                                     | SortedArrayMap                   | —²                       |                                       | SortedTreeMap                     |
-| [UpdatableSortedMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/UpdatableSortedMap.html)                   | UpdatableSortedArrayMap          | —²                       |                                       | UpdatableSortedTreeMap            |
-| [ModifiableSortedMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.0.0/net/filipvanlaenen/kolektoj/ModifiableSortedMap.html)                 | ModifiableSortedArrayMap         | —²                       |                                       | ModifiableSortedTreeMap           |
+| [Collection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/Collection.html)                                   | ArrayCollection                  | HashCollection           | LinkedListCollection                  | —¹                                |
+| [ModifiableCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/ModifiableCollection.html)               | ModifiableArrayCollection        | ModifiableHashCollection | ModifiableLinkedListCollection        | —¹                                |
+| [OrderedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/OrderedCollection.html)                     | OrderedArrayCollection           | —²                       | OrderedLinkedListCollection           | —¹                                |
+| [ModifiableOrderedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/ModifiableOrderedCollection.html) | ModifiableOrderedArrayCollection | —²                       | ModifiableOrderedLinkedListCollection | —²                                |
+| [SortedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/SortedCollection.html)                       | SortedArrayCollection            | —²                       |                                       | SortedTreeCollection              |
+| [ModifiableSortedCollection](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/ModifiableSortedCollection.html)   | ModifiableSortedArrayCollection  | —²                       |                                       | ModifiableSortedTreeCollection    |
+| [Map](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/Map.html)                                                 |                                  | HashMap                  |                                       | —¹                                |
+| [UpdatableMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/UpdatableMap.html)                               |                                  | UpdatableHashMap         |                                       | —¹                                |
+| [ModifiableMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/ModifiableMap.html)                             |                                  | ModifiableHashMap        |                                       | —¹                                |
+| [SortedMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/SortedMap.html)                                     | SortedArrayMap                   | —²                       |                                       | SortedTreeMap                     |
+| [UpdatableSortedMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/UpdatableSortedMap.html)                   | UpdatableSortedArrayMap          | —²                       |                                       | UpdatableSortedTreeMap            |
+| [ModifiableSortedMap](https://storage.googleapis.com/fvl-mvn-repo/javadoc/kolektoj/1.1.0/net/filipvanlaenen/kolektoj/ModifiableSortedMap.html)                 | ModifiableSortedArrayMap         | —²                       |                                       | ModifiableSortedTreeMap           |
 
 ¹ The implementation of this interface using a sorted tree would automatically provide sorting functionality.
 
@@ -380,7 +380,7 @@ You can use the Kolektoj library in another Java project by adding the following
   <dependency>
     <groupId>net.filipvanlaenen</groupId>
     <artifactId>kolektoj</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
   </dependency>
 ```
 
