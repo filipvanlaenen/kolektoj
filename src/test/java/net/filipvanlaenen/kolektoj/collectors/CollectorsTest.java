@@ -14,6 +14,9 @@ import net.filipvanlaenen.kolektoj.OrderedCollection;
 import net.filipvanlaenen.kolektoj.OrderedValueCollection;
 import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
+import net.filipvanlaenen.kolektoj.array.ArrayCollection;
+import net.filipvanlaenen.kolektoj.hash.HashCollection;
+import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 
 /**
  * Unit tests on the {@link net.filipvanlaenen.kolektoj.collectors.Collectors} class.
@@ -27,6 +30,16 @@ public class CollectorsTest {
      * The magic number five.
      */
     private static final int FIVE = 5;
+
+    /**
+     * Verifies that collecting a stream produces an array collection correctly.
+     */
+    @Test
+    public void toArrayCollectionShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        ArrayCollection<String> result = collection.stream().collect(Collectors.toArrayCollection());
+        assertTrue(result.containsSame(collection));
+    }
 
     /**
      * Verifies that collecting a stream produces a collection correctly.
@@ -45,6 +58,26 @@ public class CollectorsTest {
     public void toCollectionOnParallelStreamShouldCollectCorrectly() {
         Collection<String> collection = Collection.of("one", "two", "three");
         Collection<String> result = collection.stream().parallel().collect(Collectors.toCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
+     * Verifies that collecting a stream produces a hash collection correctly.
+     */
+    @Test
+    public void toHashCollectionShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        HashCollection<String> result = collection.stream().collect(Collectors.toHashCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
+     * Verifies that collecting a stream produces a linked list collection correctly.
+     */
+    @Test
+    public void toLinkedListCollectionShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        LinkedListCollection<String> result = collection.stream().collect(Collectors.toLinkedListCollection());
         assertTrue(result.containsSame(collection));
     }
 

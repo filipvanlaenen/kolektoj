@@ -17,7 +17,10 @@ import net.filipvanlaenen.kolektoj.OrderedCollection;
 import net.filipvanlaenen.kolektoj.OrderedValueCollection;
 import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
+import net.filipvanlaenen.kolektoj.array.ArrayCollection;
+import net.filipvanlaenen.kolektoj.hash.HashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashMap;
+import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableOrderedLinkedListCollection;
 
@@ -50,17 +53,46 @@ public final class Collectors {
 
     /**
      * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.array.ArrayCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.array.ArrayCollection}.
+     */
+    public static <E> Collector<E, ModifiableCollection<E>, ArrayCollection<E>> toArrayCollection() {
+        return toUnorderedCollection(a -> new ArrayCollection(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
      * {@link net.filipvanlaenen.kolektoj.Collection}.
      *
      * @param <E> The element type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.Collection}.
      */
-    public static <E> Collector<E, ModifiableLinkedListCollection<E>, Collection<E>> toCollection() {
-        return new SimpleCollector<>(ModifiableLinkedListCollection::new, ModifiableLinkedListCollection::add,
-                (a, b) -> {
-                    a.addAll(b);
-                    return a;
-                }, a -> Collection.of(a), Set.of(Characteristics.UNORDERED));
+    public static <E> Collector<E, ModifiableCollection<E>, Collection<E>> toCollection() {
+        return toUnorderedCollection(a -> Collection.of(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.hash.HashCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.hash.HashCollection}.
+     */
+    public static <E> Collector<E, ModifiableCollection<E>, HashCollection<E>> toHashCollection() {
+        return toUnorderedCollection(a -> new HashCollection(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection}.
+     */
+    public static <E> Collector<E, ModifiableCollection<E>, LinkedListCollection<E>> toLinkedListCollection() {
+        return toUnorderedCollection(a -> new LinkedListCollection(a));
     }
 
     /**
@@ -73,7 +105,7 @@ public final class Collectors {
      * @param <V>         The value type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.Map}.
      */
-    public static <E, K, V> Collector<E, ModifiableHashMap<K, V>, Map<K, V>> toMap(
+    public static <E, K, V> Collector<E, ModifiableMap<K, V>, Map<K, V>> toMap(
             final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
         return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
             K k = keyMapper.apply(element);
@@ -92,13 +124,8 @@ public final class Collectors {
      * @param <E> The element type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.ModifiableCollection}.
      */
-    public static <
-            E> Collector<E, ModifiableLinkedListCollection<E>, ModifiableCollection<E>> toModifiableCollection() {
-        return new SimpleCollector<>(ModifiableLinkedListCollection::new, ModifiableLinkedListCollection::add,
-                (a, b) -> {
-                    a.addAll(b);
-                    return a;
-                }, a -> ModifiableCollection.of(a), Set.of(Characteristics.UNORDERED));
+    public static <E> Collector<E, ModifiableCollection<E>, ModifiableCollection<E>> toModifiableCollection() {
+        return toUnorderedCollection(a -> ModifiableCollection.of(a));
     }
 
     /**
@@ -112,7 +139,7 @@ public final class Collectors {
      * @param <V>         The value type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.ModifiableMap}.
      */
-    public static <E, K, V> Collector<E, ModifiableHashMap<K, V>, ModifiableMap<K, V>> toModifiableMap(
+    public static <E, K, V> Collector<E, ModifiableMap<K, V>, ModifiableMap<K, V>> toModifiableMap(
             final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
         return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
             K k = keyMapper.apply(element);
@@ -131,10 +158,10 @@ public final class Collectors {
      * @param <E> The element type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.ModifiableOrderedCollection}.
      */
-    public static <E> Collector<E, ModifiableOrderedLinkedListCollection<E>,
+    public static <E> Collector<E, ModifiableOrderedCollection<E>,
             ModifiableOrderedCollection<E>> toModifiableOrderedCollection() {
-        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new,
-                ModifiableOrderedLinkedListCollection::addLast, (a, b) -> {
+        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new, ModifiableOrderedCollection::addLast,
+                (a, b) -> {
                     a.addAllLast(b);
                     return a;
                 }, a -> ModifiableOrderedCollection.of(a), Set.of());
@@ -147,10 +174,9 @@ public final class Collectors {
      * @param <E> The element type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.OrderedCollection}.
      */
-    public static <
-            E> Collector<E, ModifiableOrderedLinkedListCollection<E>, OrderedCollection<E>> toOrderedCollection() {
-        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new,
-                ModifiableOrderedLinkedListCollection::addLast, (a, b) -> {
+    public static <E> Collector<E, ModifiableOrderedCollection<E>, OrderedCollection<E>> toOrderedCollection() {
+        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new, ModifiableOrderedCollection::addLast,
+                (a, b) -> {
                     a.addAllLast(b);
                     return a;
                 }, a -> OrderedCollection.of(a), Set.of());
@@ -163,13 +189,30 @@ public final class Collectors {
      * @param <E> The element type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.OrderedValueCollection}.
      */
-    public static <E> Collector<E, ModifiableOrderedLinkedListCollection<E>,
-            OrderedValueCollection<E>> toOrderedValueCollection() {
-        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new,
-                ModifiableOrderedLinkedListCollection::addLast, (a, b) -> {
+    public static <
+            E> Collector<E, ModifiableOrderedCollection<E>, OrderedValueCollection<E>> toOrderedValueCollection() {
+        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new, ModifiableOrderedCollection::addLast,
+                (a, b) -> {
                     a.addAllLast(b);
                     return a;
                 }, a -> OrderedValueCollection.of(a), Set.of());
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new unordered collection extending
+     * {@link net.filipvanlaenen.kolektoj.Collection}.
+     *
+     * @param <E>      The element type.
+     * @param <C>      The collection type.
+     * @param finisher The finisher for the collector.
+     * @return A collector to produce a new unordered collection.
+     */
+    private static <E, C extends Collection<E>> Collector<E, ModifiableCollection<E>, C> toUnorderedCollection(
+            Function<ModifiableCollection<E>, C> finisher) {
+        return new SimpleCollector<>(ModifiableLinkedListCollection::new, ModifiableCollection::add, (a, b) -> {
+            a.addAll(b);
+            return a;
+        }, finisher, Set.of(Characteristics.UNORDERED));
     }
 
     /**
@@ -183,7 +226,7 @@ public final class Collectors {
      * @param <V>         The value type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.UpdatableMap}.
      */
-    public static <E, K, V> Collector<E, ModifiableHashMap<K, V>, UpdatableMap<K, V>> toUpdatableMap(
+    public static <E, K, V> Collector<E, ModifiableMap<K, V>, UpdatableMap<K, V>> toUpdatableMap(
             final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
         return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
             K k = keyMapper.apply(element);
@@ -202,12 +245,7 @@ public final class Collectors {
      * @param <E> The element type.
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.ValueCollection}.
      */
-    public static <E> Collector<E, ModifiableLinkedListCollection<E>, ValueCollection<E>> toValueCollection() {
-        return new SimpleCollector<>(ModifiableLinkedListCollection::new, ModifiableLinkedListCollection::add,
-                (a, b) -> {
-                    a.addAll(b);
-                    return a;
-                }, a -> ValueCollection.of(a), Set.of(Characteristics.UNORDERED));
+    public static <E> Collector<E, ModifiableCollection<E>, ValueCollection<E>> toValueCollection() {
+        return toUnorderedCollection(a -> ValueCollection.of(a));
     }
-
 }
