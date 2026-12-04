@@ -198,11 +198,7 @@ public final class Collectors {
      */
     public static <E> Collector<E, ModifiableOrderedCollection<E>,
             ModifiableOrderedCollection<E>> toModifiableOrderedCollection() {
-        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new, ModifiableOrderedCollection::addLast,
-                (a, b) -> {
-                    a.addAllLast(b);
-                    return a;
-                }, a -> ModifiableOrderedCollection.of(a), Set.of());
+        return toOrderedCollection(a -> ModifiableOrderedCollection.of(a));
     }
 
     /**
@@ -213,11 +209,26 @@ public final class Collectors {
      * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.OrderedCollection}.
      */
     public static <E> Collector<E, ModifiableOrderedCollection<E>, OrderedCollection<E>> toOrderedCollection() {
+        return toOrderedCollection(a -> OrderedCollection.of(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new ordered collection extending
+     * {@link net.filipvanlaenen.kolektoj.OrderedCollection}.
+     *
+     * @param <E>      The element type.
+     * @param <C>      The ordered collection type.
+     * @param finisher The finisher for the collector.
+     * @return A collector to produce a new ordered collection.
+     */
+    private static <E,
+            C extends OrderedCollection<E>> Collector<E, ModifiableOrderedCollection<E>, C> toOrderedCollection(
+                    Function<ModifiableOrderedCollection<E>, C> finisher) {
         return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new, ModifiableOrderedCollection::addLast,
                 (a, b) -> {
                     a.addAllLast(b);
                     return a;
-                }, a -> OrderedCollection.of(a), Set.of());
+                }, finisher, Set.of());
     }
 
     /**
@@ -229,11 +240,7 @@ public final class Collectors {
      */
     public static <
             E> Collector<E, ModifiableOrderedCollection<E>, OrderedValueCollection<E>> toOrderedValueCollection() {
-        return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new, ModifiableOrderedCollection::addLast,
-                (a, b) -> {
-                    a.addAllLast(b);
-                    return a;
-                }, a -> OrderedValueCollection.of(a), Set.of());
+        return toOrderedCollection(a -> OrderedValueCollection.of(a));
     }
 
     /**
