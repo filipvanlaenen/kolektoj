@@ -19,6 +19,7 @@ import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
 import net.filipvanlaenen.kolektoj.array.ArrayCollection;
 import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
+import net.filipvanlaenen.kolektoj.array.ModifiableOrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.array.OrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
@@ -193,6 +194,18 @@ public final class Collectors {
 
     /**
      * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.array.ModifiableOrderedArrayCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.array.ModifiableOrderedArrayCollection}.
+     */
+    public static <E> Collector<E, ModifiableOrderedCollection<E>,
+            ModifiableOrderedArrayCollection<E>> toModifiableOrderedArrayCollection() {
+        return toOrderedCollection(a -> new ModifiableOrderedArrayCollection(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
      * {@link net.filipvanlaenen.kolektoj.ModifiableOrderedCollection}.
      *
      * @param <E> The element type.
@@ -201,6 +214,19 @@ public final class Collectors {
     public static <E> Collector<E, ModifiableOrderedCollection<E>,
             ModifiableOrderedCollection<E>> toModifiableOrderedCollection() {
         return toOrderedCollection(a -> ModifiableOrderedCollection.of(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.linkedlist.ModifiableOrderedLinkedListCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new
+     *         {@link net.filipvanlaenen.kolektoj.linkedlist.ModifiableOrderedLinkedListCollection}.
+     */
+    public static <E> Collector<E, ModifiableOrderedCollection<E>,
+            ModifiableOrderedLinkedListCollection<E>> toModifiableOrderedLinkedListCollection() {
+        return toOrderedCollection(a -> new ModifiableOrderedLinkedListCollection(a));
     }
 
     /**

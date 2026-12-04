@@ -16,11 +16,13 @@ import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
 import net.filipvanlaenen.kolektoj.array.ArrayCollection;
 import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
+import net.filipvanlaenen.kolektoj.array.ModifiableOrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.array.OrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
+import net.filipvanlaenen.kolektoj.linkedlist.ModifiableOrderedLinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.OrderedLinkedListCollection;
 
 /**
@@ -186,6 +188,17 @@ public class CollectorsTest {
     }
 
     /**
+     * Verifies that collecting a stream produces a modifiable ordered array collection correctly.
+     */
+    @Test
+    public void toModifiableOrderedArrayCollectionShouldCollectCorrectly() {
+        OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
+        ModifiableOrderedArrayCollection<String> result =
+                collection.stream().collect(Collectors.toModifiableOrderedArrayCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
      * Verifies that collecting a stream produces a modifiable ordered collection correctly.
      */
     @Test
@@ -204,6 +217,17 @@ public class CollectorsTest {
         OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
         ModifiableOrderedCollection<String> result =
                 collection.stream().parallel().collect(Collectors.toModifiableOrderedCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
+     * Verifies that collecting a stream produces a modifiable ordered linked list collection correctly.
+     */
+    @Test
+    public void toModifiableOrderedLinkedListCollectionShouldCollectCorrectly() {
+        OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
+        ModifiableOrderedLinkedListCollection<String> result =
+                collection.stream().collect(Collectors.toModifiableOrderedLinkedListCollection());
         assertTrue(result.containsSame(collection));
     }
 
