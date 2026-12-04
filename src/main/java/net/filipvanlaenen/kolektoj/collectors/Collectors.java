@@ -19,12 +19,14 @@ import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
 import net.filipvanlaenen.kolektoj.array.ArrayCollection;
 import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
+import net.filipvanlaenen.kolektoj.array.OrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashMap;
 import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableOrderedLinkedListCollection;
+import net.filipvanlaenen.kolektoj.linkedlist.OrderedLinkedListCollection;
 
 /**
  * A utility class providing various collectors.
@@ -203,6 +205,18 @@ public final class Collectors {
 
     /**
      * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.array.OrderedArrayCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.array.OrderedArrayCollection}.
+     */
+    public static <
+            E> Collector<E, ModifiableOrderedCollection<E>, OrderedArrayCollection<E>> toOrderedArrayCollection() {
+        return toOrderedCollection(a -> new OrderedArrayCollection(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
      * {@link net.filipvanlaenen.kolektoj.OrderedCollection}.
      *
      * @param <E> The element type.
@@ -229,6 +243,18 @@ public final class Collectors {
                     a.addAllLast(b);
                     return a;
                 }, finisher, Set.of());
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.linkedlist.OrderedLinkedListCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.linkedlist.OrderedLinkedListCollection}.
+     */
+    public static <E> Collector<E, ModifiableOrderedCollection<E>,
+            OrderedLinkedListCollection<E>> toOrderedLinkedListCollection() {
+        return toOrderedCollection(a -> new OrderedLinkedListCollection(a));
     }
 
     /**

@@ -16,10 +16,12 @@ import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
 import net.filipvanlaenen.kolektoj.array.ArrayCollection;
 import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
+import net.filipvanlaenen.kolektoj.array.OrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
+import net.filipvanlaenen.kolektoj.linkedlist.OrderedLinkedListCollection;
 
 /**
  * Unit tests on the {@link net.filipvanlaenen.kolektoj.collectors.Collectors} class.
@@ -206,6 +208,16 @@ public class CollectorsTest {
     }
 
     /**
+     * Verifies that collecting a stream produces an ordered array collection correctly.
+     */
+    @Test
+    public void toOrderedArrayCollectionShouldCollectCorrectly() {
+        OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
+        OrderedArrayCollection<String> result = collection.stream().collect(Collectors.toOrderedArrayCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
      * Verifies that collecting a stream produces an ordered collection correctly.
      */
     @Test
@@ -222,6 +234,17 @@ public class CollectorsTest {
     public void toOrderedCollectionOnParallelStreamShouldCollectCorrectly() {
         OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
         OrderedCollection<String> result = collection.stream().parallel().collect(Collectors.toOrderedCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
+     * Verifies that collecting a stream produces an ordered linked list collection correctly.
+     */
+    @Test
+    public void toOrderedLinkedListCollectionShouldCollectCorrectly() {
+        OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
+        OrderedLinkedListCollection<String> result =
+                collection.stream().collect(Collectors.toOrderedLinkedListCollection());
         assertTrue(result.containsSame(collection));
     }
 
