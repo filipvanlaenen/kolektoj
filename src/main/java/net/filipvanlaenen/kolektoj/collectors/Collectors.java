@@ -283,7 +283,7 @@ public final class Collectors {
      */
     private static <E,
             C extends OrderedCollection<E>> Collector<E, ModifiableOrderedCollection<E>, C> toOrderedCollection(
-                    Function<ModifiableOrderedCollection<E>, C> finisher) {
+                    final Function<ModifiableOrderedCollection<E>, C> finisher) {
         return new SimpleCollector<>(ModifiableOrderedLinkedListCollection::new, ModifiableOrderedCollection::addLast,
                 (a, b) -> {
                     a.addAllLast(b);
@@ -325,7 +325,7 @@ public final class Collectors {
      * @return A collector to produce a new unordered collection.
      */
     private static <E, C extends Collection<E>> Collector<E, ModifiableCollection<E>, C> toUnorderedCollection(
-            Function<ModifiableCollection<E>, C> finisher) {
+            final Function<ModifiableCollection<E>, C> finisher) {
         return new SimpleCollector<>(ModifiableLinkedListCollection::new, ModifiableCollection::add, (a, b) -> {
             a.addAll(b);
             return a;
@@ -345,9 +345,9 @@ public final class Collectors {
      * @param finisher    The finisher for the collector.
      * @return A collector to produce a new unorderd map.
      */
-    public static <E, K, V, M extends Map<K, V>> Collector<E, ModifiableMap<K, V>, M> toUnorderedMap(
+    private static <E, K, V, M extends Map<K, V>> Collector<E, ModifiableMap<K, V>, M> toUnorderedMap(
             final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper,
-            Function<ModifiableMap<K, V>, M> finisher) {
+            final Function<ModifiableMap<K, V>, M> finisher) {
         return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
             K k = keyMapper.apply(element);
             V v = valueMapper.apply(element);
