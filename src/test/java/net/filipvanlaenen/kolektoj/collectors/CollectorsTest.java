@@ -15,8 +15,11 @@ import net.filipvanlaenen.kolektoj.OrderedValueCollection;
 import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
 import net.filipvanlaenen.kolektoj.array.ArrayCollection;
+import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
+import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
+import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
 
 /**
  * Unit tests on the {@link net.filipvanlaenen.kolektoj.collectors.Collectors} class.
@@ -104,6 +107,17 @@ public class CollectorsTest {
     }
 
     /**
+     * Verifies that collecting a stream produces a modifiable array collection correctly.
+     */
+    @Test
+    public void toModifiableArrayCollectionShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        ModifiableArrayCollection<String> result =
+                collection.stream().collect(Collectors.toModifiableArrayCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
      * Verifies that collecting a stream produces a modifiable collection correctly.
      */
     @Test
@@ -114,24 +128,23 @@ public class CollectorsTest {
     }
 
     /**
-     * Verifies that collecting a parallel stream produces a modifiable collection correctly.
+     * Verifies that collecting a stream produces a modifiable hash collection correctly.
      */
     @Test
-    public void toModifiableCollectionOnParallelStreamShouldCollectCorrectly() {
+    public void toModifiableHashCollectionShouldCollectCorrectly() {
         Collection<String> collection = Collection.of("one", "two", "three");
-        ModifiableCollection<String> result =
-                collection.stream().parallel().collect(Collectors.toModifiableCollection());
+        ModifiableHashCollection<String> result = collection.stream().collect(Collectors.toModifiableHashCollection());
         assertTrue(result.containsSame(collection));
     }
 
     /**
-     * Verifies that collecting a stream produces a modifiable ordered collection correctly.
+     * Verifies that collecting a stream produces a modifiable linked list collection correctly.
      */
     @Test
-    public void toModifiableOrderedCollectionShouldCollectCorrectly() {
-        OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
-        ModifiableOrderedCollection<String> result =
-                collection.stream().collect(Collectors.toModifiableOrderedCollection());
+    public void toModifiableLinkedListCollectionShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        ModifiableLinkedListCollection<String> result =
+                collection.stream().collect(Collectors.toModifiableLinkedListCollection());
         assertTrue(result.containsSame(collection));
     }
 
@@ -157,6 +170,28 @@ public class CollectorsTest {
                 collection.stream().parallel().collect(Collectors.toModifiableMap(s -> s.length(), s -> s));
         Map<Integer, String> expected = Map.of(THREE, "one", THREE, "two", FIVE, "three");
         assertTrue(result.containsSame(expected));
+    }
+
+    /**
+     * Verifies that collecting a parallel stream produces a modifiable collection correctly.
+     */
+    @Test
+    public void toModifiableCollectionOnParallelStreamShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        ModifiableCollection<String> result =
+                collection.stream().parallel().collect(Collectors.toModifiableCollection());
+        assertTrue(result.containsSame(collection));
+    }
+
+    /**
+     * Verifies that collecting a stream produces a modifiable ordered collection correctly.
+     */
+    @Test
+    public void toModifiableOrderedCollectionShouldCollectCorrectly() {
+        OrderedCollection<String> collection = OrderedCollection.of("one", "two", "three");
+        ModifiableOrderedCollection<String> result =
+                collection.stream().collect(Collectors.toModifiableOrderedCollection());
+        assertTrue(result.containsSame(collection));
     }
 
     /**

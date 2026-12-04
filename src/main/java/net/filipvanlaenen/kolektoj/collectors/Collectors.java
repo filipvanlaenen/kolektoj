@@ -18,7 +18,9 @@ import net.filipvanlaenen.kolektoj.OrderedValueCollection;
 import net.filipvanlaenen.kolektoj.UpdatableMap;
 import net.filipvanlaenen.kolektoj.ValueCollection;
 import net.filipvanlaenen.kolektoj.array.ArrayCollection;
+import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
+import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashMap;
 import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
@@ -119,6 +121,18 @@ public final class Collectors {
 
     /**
      * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection}.
+     */
+    public static <
+            E> Collector<E, ModifiableCollection<E>, ModifiableArrayCollection<E>> toModifiableArrayCollection() {
+        return toUnorderedCollection(a -> new ModifiableArrayCollection(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
      * {@link net.filipvanlaenen.kolektoj.ModifiableCollection}.
      *
      * @param <E> The element type.
@@ -126,6 +140,30 @@ public final class Collectors {
      */
     public static <E> Collector<E, ModifiableCollection<E>, ModifiableCollection<E>> toModifiableCollection() {
         return toUnorderedCollection(a -> ModifiableCollection.of(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection}.
+     */
+    public static <E> Collector<E, ModifiableCollection<E>, ModifiableHashCollection<E>> toModifiableHashCollection() {
+        return toUnorderedCollection(a -> new ModifiableHashCollection(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection}.
+     *
+     * @param <E> The element type.
+     * @return A collector to produce a new
+     *         {@link net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection}.
+     */
+    public static <E> Collector<E, ModifiableCollection<E>,
+            ModifiableLinkedListCollection<E>> toModifiableLinkedListCollection() {
+        return toUnorderedCollection(a -> new ModifiableLinkedListCollection(a));
     }
 
     /**
