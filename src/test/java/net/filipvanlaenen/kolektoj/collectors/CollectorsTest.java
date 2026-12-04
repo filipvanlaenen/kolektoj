@@ -19,7 +19,10 @@ import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
 import net.filipvanlaenen.kolektoj.array.ModifiableOrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.array.OrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
+import net.filipvanlaenen.kolektoj.hash.HashMap;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
+import net.filipvanlaenen.kolektoj.hash.ModifiableHashMap;
+import net.filipvanlaenen.kolektoj.hash.UpdatableHashMap;
 import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableOrderedLinkedListCollection;
@@ -76,6 +79,17 @@ public class CollectorsTest {
         Collection<String> collection = Collection.of("one", "two", "three");
         HashCollection<String> result = collection.stream().collect(Collectors.toHashCollection());
         assertTrue(result.containsSame(collection));
+    }
+
+    /**
+     * Verifies that collecting a stream produces a hash map correctly.
+     */
+    @Test
+    public void toHashMapShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        HashMap<Integer, String> result = collection.stream().collect(Collectors.toHashMap(s -> s.length(), s -> s));
+        Map<Integer, String> expected = Map.of(THREE, "one", THREE, "two", FIVE, "three");
+        assertTrue(result.containsSame(expected));
     }
 
     /**
@@ -139,6 +153,18 @@ public class CollectorsTest {
         Collection<String> collection = Collection.of("one", "two", "three");
         ModifiableHashCollection<String> result = collection.stream().collect(Collectors.toModifiableHashCollection());
         assertTrue(result.containsSame(collection));
+    }
+
+    /**
+     * Verifies that collecting a stream produces a modifiable hash map correctly.
+     */
+    @Test
+    public void toModifiableHashMapShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        ModifiableHashMap<Integer, String> result =
+                collection.stream().collect(Collectors.toModifiableHashMap(s -> s.length(), s -> s));
+        Map<Integer, String> expected = Map.of(THREE, "one", THREE, "two", FIVE, "three");
+        assertTrue(result.containsSame(expected));
     }
 
     /**
@@ -291,6 +317,18 @@ public class CollectorsTest {
         OrderedValueCollection<String> result =
                 collection.stream().parallel().collect(Collectors.toOrderedValueCollection());
         assertEquals(collection, result);
+    }
+
+    /**
+     * Verifies that collecting a stream produces an updatable hash map correctly.
+     */
+    @Test
+    public void toUpdatableHashMapShouldCollectCorrectly() {
+        Collection<String> collection = Collection.of("one", "two", "three");
+        UpdatableHashMap<Integer, String> result =
+                collection.stream().collect(Collectors.toUpdatableHashMap(s -> s.length(), s -> s));
+        Map<Integer, String> expected = Map.of(THREE, "one", THREE, "two", FIVE, "three");
+        assertTrue(result.containsSame(expected));
     }
 
     /**

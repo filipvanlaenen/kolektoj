@@ -22,8 +22,10 @@ import net.filipvanlaenen.kolektoj.array.ModifiableArrayCollection;
 import net.filipvanlaenen.kolektoj.array.ModifiableOrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.array.OrderedArrayCollection;
 import net.filipvanlaenen.kolektoj.hash.HashCollection;
+import net.filipvanlaenen.kolektoj.hash.HashMap;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashCollection;
 import net.filipvanlaenen.kolektoj.hash.ModifiableHashMap;
+import net.filipvanlaenen.kolektoj.hash.UpdatableHashMap;
 import net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection;
 import net.filipvanlaenen.kolektoj.linkedlist.ModifiableOrderedLinkedListCollection;
@@ -91,6 +93,22 @@ public final class Collectors {
 
     /**
      * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.hash.HashMap}.
+     *
+     * @param keyMapper   A mapper mapping an input element to a key.
+     * @param valueMapper A mapper mapping an input elements to a value.
+     * @param <E>         The input element type.
+     * @param <K>         The key type.
+     * @param <V>         The value type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.hash.HashMap}.
+     */
+    public static <E, K, V> Collector<E, ModifiableMap<K, V>, HashMap<K, V>> toHashMap(
+            final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
+        return toUnorderedMap(keyMapper, valueMapper, a -> new HashMap(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
      * {@link net.filipvanlaenen.kolektoj.linkedlist.LinkedListCollection}.
      *
      * @param <E> The element type.
@@ -112,14 +130,7 @@ public final class Collectors {
      */
     public static <E, K, V> Collector<E, ModifiableMap<K, V>, Map<K, V>> toMap(
             final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
-        return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
-            K k = keyMapper.apply(element);
-            V v = valueMapper.apply(element);
-            map.add(k, v);
-        }, (a, b) -> {
-            a.addAll(b);
-            return a;
-        }, a -> Map.of(a), Set.of(Characteristics.UNORDERED));
+        return toUnorderedMap(keyMapper, valueMapper, a -> Map.of(a));
     }
 
     /**
@@ -158,6 +169,22 @@ public final class Collectors {
 
     /**
      * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.hash.ModifiableHashMap}.
+     *
+     * @param keyMapper   A mapper mapping an input element to a key.
+     * @param valueMapper A mapper mapping an input elements to a value.
+     * @param <E>         The input element type.
+     * @param <K>         The key type.
+     * @param <V>         The value type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.hash.ModifiableHashMap}.
+     */
+    public static <E, K, V> Collector<E, ModifiableMap<K, V>, ModifiableHashMap<K, V>> toModifiableHashMap(
+            final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
+        return toUnorderedMap(keyMapper, valueMapper, a -> new ModifiableHashMap(a));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
      * {@link net.filipvanlaenen.kolektoj.linkedlist.ModifiableLinkedListCollection}.
      *
      * @param <E> The element type.
@@ -182,14 +209,7 @@ public final class Collectors {
      */
     public static <E, K, V> Collector<E, ModifiableMap<K, V>, ModifiableMap<K, V>> toModifiableMap(
             final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
-        return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
-            K k = keyMapper.apply(element);
-            V v = valueMapper.apply(element);
-            map.add(k, v);
-        }, (a, b) -> {
-            a.addAll(b);
-            return a;
-        }, a -> ModifiableMap.of(a), Set.of(Characteristics.UNORDERED));
+        return toUnorderedMap(keyMapper, valueMapper, a -> ModifiableMap.of(a));
     }
 
     /**
@@ -313,6 +333,48 @@ public final class Collectors {
     }
 
     /**
+     * Returns a collector that accumulates the input elements into a new unordered map extending
+     * {@link net.filipvanlaenen.kolektoj.Map}.
+     *
+     * @param keyMapper   A mapper mapping an input element to a key.
+     * @param valueMapper A mapper mapping an input elements to a value.
+     * @param <E>         The input element type.
+     * @param <K>         The key type.
+     * @param <V>         The value type.
+     * @param <M>         The map type.
+     * @param finisher    The finisher for the collector.
+     * @return A collector to produce a new unorderd map.
+     */
+    public static <E, K, V, M extends Map<K, V>> Collector<E, ModifiableMap<K, V>, M> toUnorderedMap(
+            final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper,
+            Function<ModifiableMap<K, V>, M> finisher) {
+        return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
+            K k = keyMapper.apply(element);
+            V v = valueMapper.apply(element);
+            map.add(k, v);
+        }, (a, b) -> {
+            a.addAll(b);
+            return a;
+        }, finisher, Set.of(Characteristics.UNORDERED));
+    }
+
+    /**
+     * Returns a collector that accumulates the input elements into a new
+     * {@link net.filipvanlaenen.kolektoj.hash.UpdatableHashMap}.
+     *
+     * @param keyMapper   A mapper mapping an input element to a key.
+     * @param valueMapper A mapper mapping an input elements to a value.
+     * @param <E>         The input element type.
+     * @param <K>         The key type.
+     * @param <V>         The value type.
+     * @return A collector to produce a new {@link net.filipvanlaenen.kolektoj.hash.UpdatableHashMap}.
+     */
+    public static <E, K, V> Collector<E, ModifiableMap<K, V>, UpdatableHashMap<K, V>> toUpdatableHashMap(
+            final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
+        return toUnorderedMap(keyMapper, valueMapper, a -> new UpdatableHashMap(a));
+    }
+
+    /**
      * Returns a collector that accumulates the input elements into a new
      * {@link net.filipvanlaenen.kolektoj.UpdatableMap}.
      *
@@ -325,14 +387,7 @@ public final class Collectors {
      */
     public static <E, K, V> Collector<E, ModifiableMap<K, V>, UpdatableMap<K, V>> toUpdatableMap(
             final Function<? super E, ? extends K> keyMapper, final Function<? super E, ? extends V> valueMapper) {
-        return new SimpleCollector<>(ModifiableHashMap::new, (map, element) -> {
-            K k = keyMapper.apply(element);
-            V v = valueMapper.apply(element);
-            map.add(k, v);
-        }, (a, b) -> {
-            a.addAll(b);
-            return a;
-        }, a -> UpdatableMap.of(a), Set.of(Characteristics.UNORDERED));
+        return toUnorderedMap(keyMapper, valueMapper, a -> UpdatableMap.of(a));
     }
 
     /**
