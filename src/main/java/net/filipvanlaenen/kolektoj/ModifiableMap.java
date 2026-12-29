@@ -373,6 +373,18 @@ public interface ModifiableMap<K, V> extends Collection<Entry<K, V>>, UpdatableM
     }
 
     /**
+     * Removes and returns an entry from this map.
+     *
+     * @return The entry removed from this map.
+     * @throws IndexOutOfBoundsException Thrown if the map is empty.
+     */
+    default Entry<K, V> remove() throws IndexOutOfBoundsException {
+        Entry<K, V> entry = get();
+        remove(entry.key(), entry.value());
+        return entry;
+    }
+
+    /**
      * Removes an entry from this map with the given key, and returns the value that was mapped to the key. Throws an
      * exception if the map doesn't contain an entry with the key.
      *
