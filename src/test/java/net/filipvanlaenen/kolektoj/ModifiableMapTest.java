@@ -329,6 +329,41 @@ public class ModifiableMapTest {
     }
 
     /**
+     * Verifies that removing an entry from an empty map throws an exception.
+     */
+    @Test
+    public void removeShouldThrowExceptionWhenMapIsEmpty() {
+        ModifiableMap<Integer, String> map = ModifiableMap.empty();
+        assertThrows(IndexOutOfBoundsException.class, () -> map.remove());
+    }
+
+    /**
+     * Verifies that the returned entry is the one removed, even when the key is shared.
+     */
+    @Test
+    public void removeShouldReturnTheRemovedEntry() {
+        Entry<Integer, String> other = new Entry<Integer, String>(1, "another");
+        ModifiableMap<Integer, String> map = ModifiableMap.of(DUPLICATE_KEYS_WITH_DISTINCT_VALUES, ENTRY1, other);
+        Entry<Integer, String> removed = map.remove();
+        assertTrue(removed.equals(ENTRY1) || removed.equals(other));
+        assertEquals(1, map.size());
+        assertFalse(map.contains(removed));
+        assertTrue(map.contains(removed.equals(ENTRY1) ? other : ENTRY1));
+    }
+
+    /**
+     * Verifies that removing one occurrence of a duplicated entry leaves the other in the map.
+     */
+    @Test
+    public void removeShouldRemoveOnlyOneOccurrence() {
+        ModifiableMap<Integer, String> map = ModifiableMap.of(DUPLICATE_KEYS_WITH_DUPLICATE_VALUES, ENTRY1, ENTRY1);
+        assertEquals(ENTRY1, map.remove());
+        assertTrue(map.containsSame(Map.of(ENTRY1)));
+        assertEquals(ENTRY1, map.remove());
+        assertTrue(map.isEmpty());
+    }
+
+    /**
      * Verifies that the <code>unionOf</code> method returns the union of two maps.
      */
     @Test
